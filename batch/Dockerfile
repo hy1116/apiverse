@@ -11,7 +11,7 @@ RUN --mount=type=cache,target=/root/.gradle \
  && cp $(ls batch/build/libs/*.jar | grep -v -- '-plain.jar') app.jar \
  && java -Djarmode=tools -jar app.jar extract --layers --destination /extracted
 
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=builder /extracted/dependencies/ ./
 COPY --from=builder /extracted/spring-boot-loader/ ./

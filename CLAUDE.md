@@ -46,7 +46,7 @@ On Windows, use `gradlew.bat` instead of `./gradlew`. 개발용 시드 데이터
 ```
 - Docker Desktop 내장 k8s는 쓰지 않는다 (빌드 이미지와 containerd가 분리됨) — kind/minikube/OrbStack. 자세한 내용은 [k8s/README.md](k8s/README.md).
 - JVM 모듈(gateway/admin/event-consumer/batch) Dockerfile은 **저장소 루트를 빌드 컨텍스트**로 쓴다(core 의존). web/console은 각자 디렉터리가 컨텍스트.
-- JVM Dockerfile은 BuildKit 캐시 마운트 + layered jar + `eclipse-temurin:17-jre-alpine`. 기본 `JAVA_TOOL_OPTIONS`(MaxRAMPercentage=70, SerialGC)는 k8s env로 덮어쓸 수 있다.
+- JVM Dockerfile은 BuildKit 캐시 마운트 + layered jar + `eclipse-temurin:17-jre` (alpine 변형은 amd64 전용이라 Apple Silicon에서 못 받음). 기본 `JAVA_TOOL_OPTIONS`(MaxRAMPercentage=70, SerialGC)는 k8s env로 덮어쓸 수 있다.
 
 ## Architecture
 

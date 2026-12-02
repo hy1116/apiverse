@@ -62,11 +62,15 @@ spec:
               command: ["/opt/kafka/bin/kafka-broker-api-versions.sh", "--bootstrap-server", "localhost:9092"]
             initialDelaySeconds: 10
             periodSeconds: 10
+            # kafka-broker-api-versions.sh는 JVM을 새로 띄워 수 초가 걸린다 — 기본 timeoutSeconds(1s)면 항상 실패.
+            timeoutSeconds: 10
+          # liveness까지 JVM CLI로 하면 타임아웃 → 재시작 루프가 된다. 포트 리슨 여부만 가볍게 확인.
           livenessProbe:
-            exec:
-              command: ["/opt/kafka/bin/kafka-broker-api-versions.sh", "--bootstrap-server", "localhost:9092"]
-            initialDelaySeconds: 20
+            tcpSocket:
+              port: 9092
+            initialDelaySeconds: 30
             periodSeconds: 15
+            failureThreshold: 4
           resources:
             requests:
               cpu: 250m
